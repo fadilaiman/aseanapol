@@ -357,6 +357,13 @@ $socialRows = \App\Support\SiteCms::socialLinks('site.header-footer');
                         @php $dpUrl = !empty($dp['website']) ? $dp['website'] : route('about.dialogue-partners', ['locale' => app()->getLocale()]); @endphp
                         <li><a href="{{ $dpUrl }}" @if(!empty($dp['website'])) target="_blank" rel="noopener" @endif class="text-white/70 hover:text-accent text-sm transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-base">chevron_right</span> {{ $dp['name'] }}</a></li>
                         @endforeach
+                        {{-- extra partner links edited in CMS (Header & footer > Partner links), skipping any already listed above --}}
+                        @php $shownNames = array_map(fn ($d) => strtolower($d['name']), \App\Support\Shared::dialogue('dialogue')); @endphp
+                        @foreach(\App\Support\SiteCms::partnerRows(cms($S, 'footer_links.partner_links') ?? []) as $pl)
+                        @continue(in_array(strtolower($pl['name']), $shownNames, true))
+                        @php $plUrl = $L($pl['url']) === '#' ? route('landing', ['locale' => app()->getLocale()]) . '#partners' : $L($pl['url']); @endphp
+                        <li><a href="{{ $plUrl }}" @if(!empty($pl['new_tab'])) target="_blank" rel="noopener" @endif class="text-white/70 hover:text-accent text-sm transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-base">chevron_right</span> {{ $pl['name'] }}</a></li>
+                        @endforeach
                     </ul>
                     <h4 class="font-semibold text-lg mb-5">{{ $t('footer_links.resources_title', 'landing.footer_resources') }}</h4>
                     <ul class="space-y-3">

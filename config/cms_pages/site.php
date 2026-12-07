@@ -302,19 +302,10 @@ return [
                     ['title' => 'Media Gallery', 'icon' => 'photo_library', 'desc' => 'Photos, videos, and press materials', 'link' => '#'],
                 ]],
             ]],
-            'partners' => ['label' => 'Partners', 'toggle' => true, 'fields' => [
+            'partners' => ['label' => 'Partners', 'toggle' => true, 'help' => 'The cards are the dialogue partners, listed automatically from Shared facts → Dialogue partners & observers (add, hide, reorder or edit a partner there and this section, the footer and the Dialogue Partners page all update). Only the heading texts below are local.', 'fields' => [
                 'badge'    => ['type' => 'text', 'label' => 'Badge', 'default' => 'Partners'],
                 'title'    => ['type' => 'text', 'label' => 'Heading', 'default' => 'Partners'],
                 'subtitle' => ['type' => 'text', 'label' => 'Subtitle', 'default' => 'Dialogue Partners'],
-                'items' => ['type' => 'repeater', 'label' => 'Partner cards (name, full name, icon and website come from Shared facts → Partner organisations)', 'item_label' => 'partner', 'add_label' => 'Add partner', 'fields' => [
-                    'partner' => ['type' => 'select', 'label' => 'Partner organisation', 'options' => $partnerOptions],
-                    'desc' => ['type' => 'textarea', 'label' => 'Description', 'rows' => 3],
-                ], 'default' => [
-                    ['partner' => 'interpol', 'desc' => 'Global police cooperation organisation enabling law enforcement worldwide to work together to make the world a safer place.'],
-                    ['partner' => 'europol', 'desc' => "The EU's law enforcement agency supporting EU member states in their fight against terrorism, cybercrime and other serious crime."],
-                    ['partner' => 'unodc', 'desc' => 'The global leader in the fight against illicit drugs, international crime, corruption, and terrorism.'],
-                    ['partner' => 'accbp', 'desc' => 'Regional cooperation body focused on customs and border enforcement across ASEAN member states.'],
-                ]],
             ]],
         ],
     ],
