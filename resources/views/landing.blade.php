@@ -587,7 +587,7 @@ $newsCount = max(1, (int) (cms($P, 'news.count') ?: 6));
                 @endphp
                 <a href="{{ $href }}" {!! !empty($partner['website']) ? 'target="_blank" rel="noopener"' : '' !!} class="group bg-primary/[0.04] dark:bg-primary/20 border border-primary/10 dark:border-primary/30 rounded-2xl p-6 flex flex-col card-hover">
                     <div class="w-14 h-14 rounded-xl bg-primary flex items-center justify-center mb-5 shadow-lg shadow-primary/30 group-hover:bg-accent transition-colors duration-300">
-                        @if($badge !== '' && preg_match('/[^ -]/', $badge))
+                        @if($badge !== '' && preg_match('/[^ -]/', $badge))
                         <span class="text-white text-xl font-bold leading-none">{{ $badge }}</span>
                         @else
                         <span class="material-symbols-outlined text-white text-3xl overflow-hidden w-8 h-8 leading-8 text-center">{{ $badge ?: 'handshake' }}</span>
