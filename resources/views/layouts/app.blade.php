@@ -352,10 +352,10 @@ $socialRows = \App\Support\SiteCms::socialLinks('site.header-footer');
                 <div>
                     <h4 class="font-semibold text-lg mb-5">{{ $t('footer_links.partners_title', 'landing.footer_partners_label') }}</h4>
                     <ul class="space-y-3 mb-8">
-                        {{-- name + website come from shared.partners; only the choice/order and new-tab flag are local --}}
-                        @foreach(\App\Support\SiteCms::partnerRows(cms($S, 'footer_links.partner_links') ?? []) as $pl)
-                        @continue($L($pl['url']) === '#')
-                        <li><a href="{{ $L($pl['url']) }}" @if(!empty($pl['new_tab'])) target="_blank" rel="noopener" @endif class="text-white/70 hover:text-accent text-sm transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-base">chevron_right</span> {{ $pl['name'] }}</a></li>
+                        {{-- all dialogue partners, live from Shared facts (count follows the real list) --}}
+                        @foreach(\App\Support\Shared::dialogue('dialogue') as $dp)
+                        @php $dpUrl = !empty($dp['website']) ? $dp['website'] : route('about.dialogue-partners', ['locale' => app()->getLocale()]); @endphp
+                        <li><a href="{{ $dpUrl }}" @if(!empty($dp['website'])) target="_blank" rel="noopener" @endif class="text-white/70 hover:text-accent text-sm transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-base">chevron_right</span> {{ $dp['name'] }}</a></li>
                         @endforeach
                     </ul>
                     <h4 class="font-semibold text-lg mb-5">{{ $t('footer_links.resources_title', 'landing.footer_resources') }}</h4>
